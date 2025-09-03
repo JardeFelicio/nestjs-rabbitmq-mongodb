@@ -1,0 +1,44 @@
+# =========================
+# CRUD de Orders - Exemplo
+# =========================
+
+# 1️⃣ Criar um pedido
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "items": [
+    { "name": "Produto A", "quantity": 2, "price": 10.5 },
+    { "name": "Produto B", "quantity": 1, "price": 25 }
+  ] 
+}
+
+###
+
+# 2️⃣ Listar todos os pedidos
+GET http://localhost:3000/orders
+
+###
+
+# 3️⃣ Consultar um pedido específico
+GET http://localhost:3000/orders/68b18a5c28ce3a69ce6e84c9
+
+###
+
+# 4️⃣ Atualizar um pedido
+PUT http://localhost:3000/orders/68b18a5c28ce3a69ce6e84c9
+Content-Type: application/json
+
+{
+  "customerId": 2,
+  "items": [
+    { "name": "Produto C", "quantity": 3, "price": 15 }
+  ]
+}
+
+###
+
+# 5️⃣ Deletar um pedido
+DELETE http://localhost:3000/orders/68b18a5c28ce3a69ce6e84c9
+

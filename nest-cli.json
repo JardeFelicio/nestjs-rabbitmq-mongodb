@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": ".",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": false,
+    "tsConfigPath": "apps/orders-process/tsconfig.app.json"
+  },
+  "monorepo": true,
+  "root": ".",
+  "projects": {
+    "api": { 
+      "type": "application",
+      "root": "apps/api",
+      "entryFile": "main",
+      "sourceRoot": "apps/api/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/api/tsconfig.app.json"
+      }
+    },
+    "orders-process": {
+      "type": "application",
+      "root": "apps/orders-process",
+      "entryFile": "main",
+      "sourceRoot": "apps/orders-process/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/orders-process/tsconfig.app.json"
+      }
+    }
+  }
+}
