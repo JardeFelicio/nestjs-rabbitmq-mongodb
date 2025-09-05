@@ -1,105 +1,91 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# NestJS RabbitMQ MongoDB Example
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
+Este projeto demonstra uma arquitetura de microsserviços simples utilizando NestJS, RabbitMQ e MongoDB para gerenciamento de pedidos. A aplicação é dividida em dois serviços principais: uma API que lida com requisições HTTP e um processo de worker que consome mensagens de uma fila.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Descrição da Aplicação
 
-## Project setup
+O objetivo principal deste exemplo é ilustrar como usar o RabbitMQ para comunicação assíncrona entre serviços no contexto de uma aplicação NestJS, bem como o uso de bibliotecas compartilhadas para organizar código comum.
 
-```bash
-$ pnpm install
-```
+## Arquitetura
 
-## Compile and run the project
+A arquitetura é composta por dois módulos principais:
 
-```bash
-# development
-$ pnpm run start
+*   **API (`apps/api`):**
+    *   Expõe rotas RESTful para operações CRUD de pedidos.
+    *   Para operações de leitura (GET), interage diretamente com o MongoDB.
+    *   Para operações de escrita (POST, PUT, DELETE), publica as mensagens correspondentes em uma fila do RabbitMQ.
+*   **Processador de Pedidos (`apps/orders-process`):**
+    *   Atua como um worker, escutando a fila do RabbitMQ.
+    *   Consome as mensagens de criação, atualização e exclusão de pedidos.
+    *   Executa as operações de CRUD reais no MongoDB.
 
-# watch mode
-$ pnpm run start:dev
+Esta abordagem garante que a API permaneça responsiva, delegando as operações de escrita mais demoradas para um processo assíncrono.
 
-# production mode
-$ pnpm run start:prod
-```
+## Tecnologias Utilizadas
 
-## Run tests
+*   **NestJS:** Framework progressivo Node.js para construir aplicações eficientes e escaláveis.
+*   **RabbitMQ:** Message broker de código aberto para comunicação assíncrona.
+*   **MongoDB:** Banco de dados NoSQL baseado em documentos.
+*   **Mongoose:** ODM (Object Data Modeling) para MongoDB em ambiente Node.js.
+*   **Docker Compose:** Para orquestrar e gerenciar os serviços (MongoDB e RabbitMQ).
 
-```bash
-# unit tests
-$ pnpm run test
+## Estrutura do Projeto
 
-# e2e tests
-$ pnpm run test:e2e
+O projeto é configurado como um monorepo NestJS, utilizando `apps` para aplicações independentes e `libs` para bibliotecas de código compartilhado:
 
-# test coverage
-$ pnpm run test:cov
-```
+*   **`apps/api`:** Aplicação da API.
+*   **`apps/orders-process`:** Aplicação do processador de pedidos.
+*   **`libs/shared-database`:** Contém a configuração do MongoDB e os schemas compartilhados.
+*   **`libs/shared-dtos`:** Define Data Transfer Objects (DTOs) para comunicação entre os serviços.
+*   **`libs/shared-rabbitmq`:** Gerencia a configuração e a conexão com o RabbitMQ.
 
-## Deployment
+## Como Executar
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+Siga os passos abaixo para configurar e rodar a aplicação:
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+1.  **Variáveis de Ambiente:**
+    Crie um arquivo `.env` na raiz do projeto baseado no `env.example` e preencha com as suas configurações.
 
-```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
-```
+2.  **Subir Serviços com Docker Compose:**
+    Certifique-se de ter o Docker e Docker Compose instalados. Na raiz do projeto, execute:
+    ```bash
+    docker compose up -d
+    ```
+    Isso iniciará os contêineres do MongoDB e do RabbitMQ.
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+3.  **Instalar Dependências:**
+    ```bash
+    pnpm install
+    ```
 
-## Resources
+4.  **Iniciar as Aplicações:**
+    Em terminais separados, inicie cada aplicação:
 
-Check out a few resources that may come in handy when working with NestJS:
+    *   **API:**
+        ```bash
+        pnpm start api
+        ```
+    *   **Processador de Pedidos:**
+        ```bash
+        pnpm start orders-process
+        ```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## Exemplo de Uso
 
-## Support
+Um arquivo `requests.http` está disponível na raiz do projeto com exemplos de requisições HTTP para testar a API. Você pode usá-lo com extensões de cliente HTTP em seu IDE (como o VS Code REST Client).
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+**Exemplo de Fluxo:**
 
-## Stay in touch
+1.  Envie uma requisição `POST` para criar um pedido através da API (ela publicará a mensagem no RabbitMQ).
+2.  O processador de pedidos (`orders-process`) consumirá a mensagem da fila e salvará o pedido no MongoDB.
+3.  Envie uma requisição `GET` para a API para buscar o pedido recém-criado no MongoDB.
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Este fluxo demonstra a comunicação assíncrona e o processamento distribuído das operações de pedidos.
 
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
-
-{
-"productId": "PROD-ABC-456",
-"userId": "USER-XYZ-789",
-"quantity": 3,
-"status": "pending"
-}
