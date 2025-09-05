@@ -1,14 +1,10 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { Order, OrderDocument } from '../schemas/order.schema';
-import { CreateOrderDto } from '../dto/create-order.dto';
-import { UpdateOrderDto } from '../dto/update-order.dto';
+import { CreateOrderDto, UpdateOrderDto } from '@app/shared-dtos';
 import { AmqpConnection } from '@golevelup/nestjs-rabbitmq';
-import {
-  RMQ_EXCHANGE,
-  RMQ_ROUTING_KEYS,
-} from '../../rabbitmq/config/rabbitmq.contants';
+import { RMQ_EXCHANGE, RMQ_ROUTING_KEYS } from '@app/shared-rabbitmq';
+import { Order, OrderDocument } from '@app/shared-database';
 
 @Injectable()
 export class OrdersService {

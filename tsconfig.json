@@ -17,6 +17,25 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
-    "paths": {}
+    "paths": {
+      "@app/shared-database": [
+        "libs/shared-database/src"
+      ],
+      "@app/shared-database/*": [
+        "libs/shared-database/src/*"
+      ],
+      "@app/shared-dtos": [
+        "libs/shared-dtos/src"
+      ],
+      "@app/shared-dtos/*": [
+        "libs/shared-dtos/src/*"
+      ],
+      "@app/shared-rabbitmq": [
+        "libs/shared-rabbitmq/src"
+      ],
+      "@app/shared-rabbitmq/*": [
+        "libs/shared-rabbitmq/src/*"
+      ]
+    }
   }
 }

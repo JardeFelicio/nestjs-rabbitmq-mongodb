@@ -10,7 +10,7 @@
   "monorepo": true,
   "root": ".",
   "projects": {
-    "api": { 
+    "api": {
       "type": "application",
       "root": "apps/api",
       "entryFile": "main",
@@ -26,6 +26,33 @@
       "sourceRoot": "apps/orders-process/src",
       "compilerOptions": {
         "tsConfigPath": "apps/orders-process/tsconfig.app.json"
+      }
+    },
+    "shared-database": {
+      "type": "library",
+      "root": "libs/shared-database",
+      "entryFile": "index",
+      "sourceRoot": "libs/shared-database/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/shared-database/tsconfig.lib.json"
+      }
+    },
+    "shared-dtos": {
+      "type": "library",
+      "root": "libs/shared-dtos",
+      "entryFile": "index",
+      "sourceRoot": "libs/shared-dtos/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/shared-dtos/tsconfig.lib.json"
+      }
+    },
+    "shared-rabbitmq": {
+      "type": "library",
+      "root": "libs/shared-rabbitmq",
+      "entryFile": "index",
+      "sourceRoot": "libs/shared-rabbitmq/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/shared-rabbitmq/tsconfig.lib.json"
       }
     }
   }

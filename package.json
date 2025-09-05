@@ -76,7 +76,13 @@
     "coverageDirectory": "./coverage",
     "testEnvironment": "node",
     "roots": [
-      "<rootDir>/apps/"
-    ]
+      "<rootDir>/apps/",
+      "<rootDir>/libs/"
+    ],
+    "moduleNameMapper": {
+      "^@app/shared-database(|/.*)$": "<rootDir>/libs/shared-database/src/$1",
+      "^@app/shared-dtos(|/.*)$": "<rootDir>/libs/shared-dtos/src/$1",
+      "^@app/shared-rabbitmq(|/.*)$": "<rootDir>/libs/shared-rabbitmq/src/$1"
+    }
   }
 }

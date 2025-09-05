@@ -1,16 +1,15 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { OrderModule } from './modules/order/order.module';
-import { RMQModule } from './modules/rabbitmq/rabbitmq.module';
-import { DatabaseModule } from './modules/database/database.module';
+import { MongooseModule } from '@nestjs/mongoose';
+import { mongooseConfig } from '@app/shared-database';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-    DatabaseModule,
-    RMQModule,
+    MongooseModule.forRootAsync(mongooseConfig),
     OrderModule,
   ],
 })

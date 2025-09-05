@@ -1,14 +1,15 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-import { Order, OrderSchema } from './schemas/order.schema';
 import { OrderService } from './services/order.service';
 import { OrderConsumer } from './services/order.consumer';
-import { RMQModule } from '../rabbitmq/rabbitmq.module';
+import { rabbitmqConfig } from '@app/shared-rabbitmq';
+import { RabbitMQModule } from '@golevelup/nestjs-rabbitmq';
+import { Order, OrderSchema } from '@app/shared-database';
 
 @Module({
   imports: [
     MongooseModule.forFeature([{ name: Order.name, schema: OrderSchema }]),
-    RMQModule,
+    RabbitMQModule.forRootAsync(rabbitmqConfig),
   ],
   providers: [OrderService, OrderConsumer],
   exports: [OrderService],

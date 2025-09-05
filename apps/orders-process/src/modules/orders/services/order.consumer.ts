@@ -1,13 +1,12 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Nack, RabbitSubscribe } from '@golevelup/nestjs-rabbitmq';
 import { OrderService } from './order.service';
-import { CreateOrderDto } from '../dto/create-order.dto';
-import { UpdateOrderDto } from '../dto/update-order.dto';
 import {
   RMQ_EXCHANGE,
   RMQ_QUEUES,
   RMQ_ROUTING_KEYS,
-} from '../../rabbitmq/config/rabbitmq.contants';
+} from '@app/shared-rabbitmq';
+import { CreateOrderDto, UpdateOrderDto } from '@app/shared-dtos';
 
 @Injectable()
 export class OrderConsumer {
@@ -30,6 +29,7 @@ export class OrderConsumer {
 
       this.logger.log(`[CREATE] Pedido criado com sucesso no banco de dados!`);
     } catch (error) {
+      this.logger.error(error);
       return new Nack(false);
     }
   }

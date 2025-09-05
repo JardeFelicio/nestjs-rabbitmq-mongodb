@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
 import { OrdersService } from './services/order.service';
 import { OrdersController } from './controllers/order.controller';
-import { Order, OrderSchema } from './schemas/order.schema';
 import { RabbitMQModule } from '@golevelup/nestjs-rabbitmq';
-import { rabbitmqConfig } from '../rabbitmq/config/rabbitmq.config';
+import { rabbitmqConfig } from '@app/shared-rabbitmq';
+import { MongooseModule } from '@nestjs/mongoose';
+import { Order, OrderSchema } from '@app/shared-database';
 
 @Module({
   imports: [

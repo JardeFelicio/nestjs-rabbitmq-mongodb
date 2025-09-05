@@ -8,9 +8,8 @@ import {
   Put,
 } from '@nestjs/common';
 import { OrdersService } from '../services/order.service';
-import { CreateOrderDto } from '../dto/create-order.dto';
-import { UpdateOrderDto } from '../dto/update-order.dto';
-import { Order } from '../schemas/order.schema';
+import { CreateOrderDto, UpdateOrderDto } from '@app/shared-dtos';
+import { Order } from '@app/shared-database';
 
 @Controller('orders')
 export class OrdersController {
