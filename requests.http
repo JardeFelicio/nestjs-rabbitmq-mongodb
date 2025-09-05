@@ -22,12 +22,12 @@ GET http://localhost:3000/orders
 ###
 
 # 3️⃣ Consultar um pedido específico
-GET http://localhost:3000/orders/68b18a5c28ce3a69ce6e84c9
+GET http://localhost:3000/orders/68ba10b1a5b4a6b30e6cb82e
 
 ###
 
 # 4️⃣ Atualizar um pedido
-PUT http://localhost:3000/orders/68b18a5c28ce3a69ce6e84c9
+PUT http://localhost:3000/orders/68ba10b1a5b4a6b30e6cb82e
 Content-Type: application/json
 
 {
@@ -40,5 +40,5 @@ Content-Type: application/json
 ###
 
 # 5️⃣ Deletar um pedido
-DELETE http://localhost:3000/orders/68b18a5c28ce3a69ce6e84c9
+DELETE http://localhost:3000/orders/68ba10b1a5b4a6b30e6cb82e
 
